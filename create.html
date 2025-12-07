@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EasyScan | Sign Up</title>
+  <link rel="icon" type="image/png" href="./images/favicon.png" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e4edcf 0%, #c3dba3 100%);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bgSvg {
+    position: fixed; 
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%; 
+    background-image: url('./bgSvg.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    z-index: -1;            
+}
+ 
+    .signup-card {
+      background: #f7fbe7;
+      border-radius: 30px;
+      box-shadow: 0 4px 25px rgba(52, 94, 62, 0.3);
+      width: 90%;
+      max-width: 420px;
+      /* height: 45%; */
+      padding: 2.2rem 2.5rem;
+      text-align: center;
+      color: #2e5939;
+    }
+
+    .signup-card h2 {
+      margin-bottom: 1.5rem;
+      color: #2d5b3f;
+      font-weight: 600;
+    }
+
+    .signup-card form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .signup-card input {
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid #a9c89f;
+      font-size: 1rem;
+      outline: none;
+      background-color: #fff;
+    }
+
+    .signup-card input:focus {
+      border-color: #3e8551;
+      box-shadow: 0 0 5px rgba(62, 133, 81, 0.3);
+    }
+
+    .signup-btn {
+      background-color: #3a7c4d;
+      color: #fff;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .signup-btn:hover {
+      background-color: #2f663e;
+    }
+
+    .login-text {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #3b5c3b;
+    }
+
+    .login-text a {
+      color: #246d46;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-text a:hover {
+      text-decoration: underline;
+    }
+
+  
+    @media (max-width: 600px) {
+      .signup-card {
+        padding: 1.5rem;
+      }
+      .signup-card h2 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-card">
+      <div class="bgSvg"></div>
+    <h2>Create Your CheckTruth Account</h2>
+    <form action="#" method="POST">
+      <input type="text"  id='fullname' placeholder="Full Name"  />
+      <input type="email" id="email" placeholder="Email"  />
+      <input type="password" id="password" placeholder="Password"  />
+      <input type="password"id='confirmpassword' placeholder="Confirm Password"  />
+      <button type="submit"id='signbtn' class="signup-btn">Sign Up</button>
+    </form>
+    <div class="login-text">
+      Already have an account? <a href="signin.html">Sign in</a>
+    </div>
+    <div class="login-text" style="margin-top: 0.5rem;">
+      <a href="index.html">← Back to Home</a>
+    </div>
+  </div>
+
+
+
+  <script>
+const form = document.querySelector('form');
+const fullname = document.getElementById('fullname');
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const confirmpassword = document.getElementById('confirmpassword');
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault(); 
+    if (
+        fullname.value.trim() === '' ||
+        email.value.trim() === '' ||
+        password.value.trim() === '' ||
+        confirmpassword.value.trim() === ''
+    ) {
+        alert('Please fill in all fields.');
+        return;
+    }
+    if (password.value !== confirmpassword.value) {
+        alert('Passwords do not match!');
+        return;
+    }
+
+    alert('Form submitted successfully!');
+});
+
+  </script>
+</body>
+</html>
